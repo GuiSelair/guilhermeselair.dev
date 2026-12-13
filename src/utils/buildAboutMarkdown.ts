@@ -52,6 +52,10 @@ function buildCareer(experiences: AboutContent["experiencesSection"]): string {
 		.join("\n\n");
 }
 
+function buildTechnologies(technologies: AboutContent["techs"]): string {
+	return technologies.map((technology) => `- ${technology}`).join("\n");
+}
+
 function buildEducation(educations: AboutContent["educationSection"]): string {
 	return educations
 		.map((education) =>
@@ -79,6 +83,7 @@ export function buildAboutMarkdown(about: AboutContent): string {
 	const cvUrl = clean(about.cvUrl);
 	const courses = buildCourses(about.coursesSection);
 	const career = buildCareer(about.experiencesSection);
+	const technologies = buildTechnologies(about.techs);
 	const education = buildEducation(about.educationSection);
 
 	const sections = [
@@ -87,6 +92,7 @@ export function buildAboutMarkdown(about: AboutContent): string {
 		`## Links\n\n${buildLinks()}`,
 		courses ? `## Cursos e Certificações\n\n${courses}` : "",
 		career ? `## Carreira\n\n${career}` : "",
+		technologies ? `## Tecnologias trabalhadas\n\n${technologies}` : "",
 		education ? `## Formação Educacional\n\n${education}` : "",
 	];
 

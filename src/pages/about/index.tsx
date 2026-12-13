@@ -15,17 +15,14 @@ import {
 import { buildAboutMarkdown } from "@utils/buildAboutMarkdown";
 
 interface AboutPageProps {
-	about: AboutQuery['abouts'][0]
+	about: AboutQuery["abouts"][0];
 }
 
 export default function AboutPage({ about }: AboutPageProps) {
 	const markdown = buildAboutMarkdown(about);
 
 	const handleRedirectToGoogleDriveFolder = () => {
-		return window.open(
-			about.cvUrl,
-			"_blank"
-		);
+		return window.open(about.cvUrl, "_blank");
 	};
 
 	return (
@@ -42,9 +39,11 @@ export default function AboutPage({ about }: AboutPageProps) {
 					<div className={styles.flexColumn}>
 						<CoursesAndCertificationsSection courses={about.coursesSection} />
 						<EducationsSection educations={about.educationSection} />
-						<TechnologiesWorkedSection />
+						<TechnologiesWorkedSection technologies={about.techs} />
 					</div>
-					<ProfessionalExperiencesSection experiences={about.experiencesSection} />
+					<ProfessionalExperiencesSection
+						experiences={about.experiencesSection}
+					/>
 				</div>
 
 				<div className={styles.aboutContainerMobile}>
@@ -57,11 +56,13 @@ export default function AboutPage({ about }: AboutPageProps) {
 						<TabPanel>
 							<CoursesAndCertificationsSection courses={about.coursesSection} />
 							<EducationsSection educations={about.educationSection} />
-							<TechnologiesWorkedSection />
+							<TechnologiesWorkedSection technologies={about.techs} />
 						</TabPanel>
 
 						<TabPanel>
-							<ProfessionalExperiencesSection experiences={about.experiencesSection} />
+							<ProfessionalExperiencesSection
+								experiences={about.experiencesSection}
+							/>
 						</TabPanel>
 					</Tabs>
 				</div>
@@ -95,4 +96,4 @@ export const getStaticProps: GetStaticProps = async () => {
 		},
 		revalidate: 60 * 60 * 24, // 24 hours,
 	};
-}
+};

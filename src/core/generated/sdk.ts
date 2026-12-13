@@ -47,6 +47,7 @@ export type About = Entity & Node & {
   scheduledIn: Array<ScheduledOperation>;
   /** System stage field */
   stage: Stage;
+  techs: Array<Tecnologies>;
   /** The time the document was updated */
   updatedAt: Scalars['DateTime'];
   /** User that last updated this document */
@@ -154,6 +155,7 @@ export type AboutCreateInput = {
   educationSection?: InputMaybe<AbouteducationSectionUnionCreateManyInlineInput>;
   experiencesSection?: InputMaybe<AboutexperiencesSectionUnionCreateManyInlineInput>;
   profile: Scalars['String'];
+  techs?: InputMaybe<Array<Tecnologies>>;
   updatedAt?: InputMaybe<Scalars['DateTime']>;
 };
 
@@ -297,6 +299,16 @@ export type AboutManyWhereInput = {
   scheduledIn_every?: InputMaybe<ScheduledOperationWhereInput>;
   scheduledIn_none?: InputMaybe<ScheduledOperationWhereInput>;
   scheduledIn_some?: InputMaybe<ScheduledOperationWhereInput>;
+  /** Matches if the field array contains *all* items provided to the filter and order does match */
+  techs?: InputMaybe<Array<Tecnologies>>;
+  /** Matches if the field array contains *all* items provided to the filter */
+  techs_contains_all?: InputMaybe<Array<Tecnologies>>;
+  /** Matches if the field array does not contain any of the items provided to the filter */
+  techs_contains_none?: InputMaybe<Array<Tecnologies>>;
+  /** Matches if the field array contains at least one item provided to the filter */
+  techs_contains_some?: InputMaybe<Array<Tecnologies>>;
+  /** Matches if the field array does not contains *all* items provided to the filter or order does not match */
+  techs_not?: InputMaybe<Array<Tecnologies>>;
   updatedAt?: InputMaybe<Scalars['DateTime']>;
   /** All values greater than the given value. */
   updatedAt_gt?: InputMaybe<Scalars['DateTime']>;
@@ -326,6 +338,8 @@ export enum AboutOrderByInput {
   ProfileDesc = 'profile_DESC',
   PublishedAtAsc = 'publishedAt_ASC',
   PublishedAtDesc = 'publishedAt_DESC',
+  TechsAsc = 'techs_ASC',
+  TechsDesc = 'techs_DESC',
   UpdatedAtAsc = 'updatedAt_ASC',
   UpdatedAtDesc = 'updatedAt_DESC'
 }
@@ -336,6 +350,7 @@ export type AboutUpdateInput = {
   educationSection?: InputMaybe<AbouteducationSectionUnionUpdateManyInlineInput>;
   experiencesSection?: InputMaybe<AboutexperiencesSectionUnionUpdateManyInlineInput>;
   profile?: InputMaybe<Scalars['String']>;
+  techs?: InputMaybe<Array<Tecnologies>>;
 };
 
 export type AboutUpdateManyInlineInput = {
@@ -358,6 +373,7 @@ export type AboutUpdateManyInlineInput = {
 export type AboutUpdateManyInput = {
   cvUrl?: InputMaybe<Scalars['String']>;
   profile?: InputMaybe<Scalars['String']>;
+  techs?: InputMaybe<Array<Tecnologies>>;
 };
 
 export type AboutUpdateManyWithNestedWhereInput = {
@@ -526,6 +542,16 @@ export type AboutWhereInput = {
   scheduledIn_every?: InputMaybe<ScheduledOperationWhereInput>;
   scheduledIn_none?: InputMaybe<ScheduledOperationWhereInput>;
   scheduledIn_some?: InputMaybe<ScheduledOperationWhereInput>;
+  /** Matches if the field array contains *all* items provided to the filter and order does match */
+  techs?: InputMaybe<Array<Tecnologies>>;
+  /** Matches if the field array contains *all* items provided to the filter */
+  techs_contains_all?: InputMaybe<Array<Tecnologies>>;
+  /** Matches if the field array does not contain any of the items provided to the filter */
+  techs_contains_none?: InputMaybe<Array<Tecnologies>>;
+  /** Matches if the field array contains at least one item provided to the filter */
+  techs_contains_some?: InputMaybe<Array<Tecnologies>>;
+  /** Matches if the field array does not contains *all* items provided to the filter or order does not match */
+  techs_not?: InputMaybe<Array<Tecnologies>>;
   updatedAt?: InputMaybe<Scalars['DateTime']>;
   /** All values greater than the given value. */
   updatedAt_gt?: InputMaybe<Scalars['DateTime']>;
@@ -2032,6 +2058,8 @@ export type Course = Entity & {
   name: Scalars['String'];
   /** System stage field */
   stage: Stage;
+  /** System updatedAt field */
+  updatedAt?: Maybe<Scalars['DateTime']>;
 };
 
 export type CourseConnectInput = {
@@ -2055,6 +2083,7 @@ export type CourseCreateInput = {
   conclusion: Scalars['String'];
   educationalCompany: Scalars['String'];
   name: Scalars['String'];
+  updatedAt?: InputMaybe<Scalars['DateTime']>;
 };
 
 export type CourseCreateManyInlineInput = {
@@ -2169,6 +2198,21 @@ export type CourseManyWhereInput = {
   name_not_starts_with?: InputMaybe<Scalars['String']>;
   /** All values starting with the given string. */
   name_starts_with?: InputMaybe<Scalars['String']>;
+  updatedAt?: InputMaybe<Scalars['DateTime']>;
+  /** All values greater than the given value. */
+  updatedAt_gt?: InputMaybe<Scalars['DateTime']>;
+  /** All values greater than or equal the given value. */
+  updatedAt_gte?: InputMaybe<Scalars['DateTime']>;
+  /** All values that are contained in given list. */
+  updatedAt_in?: InputMaybe<Array<InputMaybe<Scalars['DateTime']>>>;
+  /** All values less than the given value. */
+  updatedAt_lt?: InputMaybe<Scalars['DateTime']>;
+  /** All values less than or equal the given value. */
+  updatedAt_lte?: InputMaybe<Scalars['DateTime']>;
+  /** Any other value that exists and is not equal to the given value. */
+  updatedAt_not?: InputMaybe<Scalars['DateTime']>;
+  /** All values that are not contained in given list. */
+  updatedAt_not_in?: InputMaybe<Array<InputMaybe<Scalars['DateTime']>>>;
 };
 
 export enum CourseOrderByInput {
@@ -2179,7 +2223,9 @@ export enum CourseOrderByInput {
   IdAsc = 'id_ASC',
   IdDesc = 'id_DESC',
   NameAsc = 'name_ASC',
-  NameDesc = 'name_DESC'
+  NameDesc = 'name_DESC',
+  UpdatedAtAsc = 'updatedAt_ASC',
+  UpdatedAtDesc = 'updatedAt_DESC'
 }
 
 export type CourseParent = About;
@@ -2428,6 +2474,21 @@ export type CourseWhereInput = {
   name_not_starts_with?: InputMaybe<Scalars['String']>;
   /** All values starting with the given string. */
   name_starts_with?: InputMaybe<Scalars['String']>;
+  updatedAt?: InputMaybe<Scalars['DateTime']>;
+  /** All values greater than the given value. */
+  updatedAt_gt?: InputMaybe<Scalars['DateTime']>;
+  /** All values greater than or equal the given value. */
+  updatedAt_gte?: InputMaybe<Scalars['DateTime']>;
+  /** All values that are contained in given list. */
+  updatedAt_in?: InputMaybe<Array<InputMaybe<Scalars['DateTime']>>>;
+  /** All values less than the given value. */
+  updatedAt_lt?: InputMaybe<Scalars['DateTime']>;
+  /** All values less than or equal the given value. */
+  updatedAt_lte?: InputMaybe<Scalars['DateTime']>;
+  /** Any other value that exists and is not equal to the given value. */
+  updatedAt_not?: InputMaybe<Scalars['DateTime']>;
+  /** All values that are not contained in given list. */
+  updatedAt_not_in?: InputMaybe<Array<InputMaybe<Scalars['DateTime']>>>;
 };
 
 /** References Course record uniquely */
@@ -2491,6 +2552,8 @@ export type Education = Entity & {
   name: Scalars['String'];
   /** System stage field */
   stage: Stage;
+  /** System updatedAt field */
+  updatedAt?: Maybe<Scalars['DateTime']>;
 };
 
 export type EducationConnectInput = {
@@ -2514,6 +2577,7 @@ export type EducationCreateInput = {
   educationalCompany: Scalars['String'];
   level: Scalars['String'];
   name: Scalars['String'];
+  updatedAt?: InputMaybe<Scalars['DateTime']>;
 };
 
 export type EducationCreateManyInlineInput = {
@@ -2628,6 +2692,21 @@ export type EducationManyWhereInput = {
   name_not_starts_with?: InputMaybe<Scalars['String']>;
   /** All values starting with the given string. */
   name_starts_with?: InputMaybe<Scalars['String']>;
+  updatedAt?: InputMaybe<Scalars['DateTime']>;
+  /** All values greater than the given value. */
+  updatedAt_gt?: InputMaybe<Scalars['DateTime']>;
+  /** All values greater than or equal the given value. */
+  updatedAt_gte?: InputMaybe<Scalars['DateTime']>;
+  /** All values that are contained in given list. */
+  updatedAt_in?: InputMaybe<Array<InputMaybe<Scalars['DateTime']>>>;
+  /** All values less than the given value. */
+  updatedAt_lt?: InputMaybe<Scalars['DateTime']>;
+  /** All values less than or equal the given value. */
+  updatedAt_lte?: InputMaybe<Scalars['DateTime']>;
+  /** Any other value that exists and is not equal to the given value. */
+  updatedAt_not?: InputMaybe<Scalars['DateTime']>;
+  /** All values that are not contained in given list. */
+  updatedAt_not_in?: InputMaybe<Array<InputMaybe<Scalars['DateTime']>>>;
 };
 
 export enum EducationOrderByInput {
@@ -2638,7 +2717,9 @@ export enum EducationOrderByInput {
   LevelAsc = 'level_ASC',
   LevelDesc = 'level_DESC',
   NameAsc = 'name_ASC',
-  NameDesc = 'name_DESC'
+  NameDesc = 'name_DESC',
+  UpdatedAtAsc = 'updatedAt_ASC',
+  UpdatedAtDesc = 'updatedAt_DESC'
 }
 
 export type EducationParent = About;
@@ -2886,6 +2967,21 @@ export type EducationWhereInput = {
   name_not_starts_with?: InputMaybe<Scalars['String']>;
   /** All values starting with the given string. */
   name_starts_with?: InputMaybe<Scalars['String']>;
+  updatedAt?: InputMaybe<Scalars['DateTime']>;
+  /** All values greater than the given value. */
+  updatedAt_gt?: InputMaybe<Scalars['DateTime']>;
+  /** All values greater than or equal the given value. */
+  updatedAt_gte?: InputMaybe<Scalars['DateTime']>;
+  /** All values that are contained in given list. */
+  updatedAt_in?: InputMaybe<Array<InputMaybe<Scalars['DateTime']>>>;
+  /** All values less than the given value. */
+  updatedAt_lt?: InputMaybe<Scalars['DateTime']>;
+  /** All values less than or equal the given value. */
+  updatedAt_lte?: InputMaybe<Scalars['DateTime']>;
+  /** Any other value that exists and is not equal to the given value. */
+  updatedAt_not?: InputMaybe<Scalars['DateTime']>;
+  /** All values that are not contained in given list. */
+  updatedAt_not_in?: InputMaybe<Array<InputMaybe<Scalars['DateTime']>>>;
 };
 
 /** References Education record uniquely */
@@ -2943,6 +3039,8 @@ export type Experience = Entity & {
   office: Scalars['String'];
   /** System stage field */
   stage: Stage;
+  /** System updatedAt field */
+  updatedAt?: Maybe<Scalars['DateTime']>;
 };
 
 export type ExperienceConnectInput = {
@@ -2968,6 +3066,7 @@ export type ExperienceCreateInput = {
   duration: Scalars['String'];
   hasCompany: Scalars['Boolean'];
   office: Scalars['String'];
+  updatedAt?: InputMaybe<Scalars['DateTime']>;
 };
 
 export type ExperienceCreateManyInlineInput = {
@@ -3104,6 +3203,21 @@ export type ExperienceManyWhereInput = {
   office_not_starts_with?: InputMaybe<Scalars['String']>;
   /** All values starting with the given string. */
   office_starts_with?: InputMaybe<Scalars['String']>;
+  updatedAt?: InputMaybe<Scalars['DateTime']>;
+  /** All values greater than the given value. */
+  updatedAt_gt?: InputMaybe<Scalars['DateTime']>;
+  /** All values greater than or equal the given value. */
+  updatedAt_gte?: InputMaybe<Scalars['DateTime']>;
+  /** All values that are contained in given list. */
+  updatedAt_in?: InputMaybe<Array<InputMaybe<Scalars['DateTime']>>>;
+  /** All values less than the given value. */
+  updatedAt_lt?: InputMaybe<Scalars['DateTime']>;
+  /** All values less than or equal the given value. */
+  updatedAt_lte?: InputMaybe<Scalars['DateTime']>;
+  /** Any other value that exists and is not equal to the given value. */
+  updatedAt_not?: InputMaybe<Scalars['DateTime']>;
+  /** All values that are not contained in given list. */
+  updatedAt_not_in?: InputMaybe<Array<InputMaybe<Scalars['DateTime']>>>;
 };
 
 export enum ExperienceOrderByInput {
@@ -3118,7 +3232,9 @@ export enum ExperienceOrderByInput {
   IdAsc = 'id_ASC',
   IdDesc = 'id_DESC',
   OfficeAsc = 'office_ASC',
-  OfficeDesc = 'office_DESC'
+  OfficeDesc = 'office_DESC',
+  UpdatedAtAsc = 'updatedAt_ASC',
+  UpdatedAtDesc = 'updatedAt_DESC'
 }
 
 export type ExperienceParent = About;
@@ -3393,6 +3509,21 @@ export type ExperienceWhereInput = {
   office_not_starts_with?: InputMaybe<Scalars['String']>;
   /** All values starting with the given string. */
   office_starts_with?: InputMaybe<Scalars['String']>;
+  updatedAt?: InputMaybe<Scalars['DateTime']>;
+  /** All values greater than the given value. */
+  updatedAt_gt?: InputMaybe<Scalars['DateTime']>;
+  /** All values greater than or equal the given value. */
+  updatedAt_gte?: InputMaybe<Scalars['DateTime']>;
+  /** All values that are contained in given list. */
+  updatedAt_in?: InputMaybe<Array<InputMaybe<Scalars['DateTime']>>>;
+  /** All values less than the given value. */
+  updatedAt_lt?: InputMaybe<Scalars['DateTime']>;
+  /** All values less than or equal the given value. */
+  updatedAt_lte?: InputMaybe<Scalars['DateTime']>;
+  /** Any other value that exists and is not equal to the given value. */
+  updatedAt_not?: InputMaybe<Scalars['DateTime']>;
+  /** All values that are not contained in given list. */
+  updatedAt_not_in?: InputMaybe<Array<InputMaybe<Scalars['DateTime']>>>;
 };
 
 /** References Experience record uniquely */
@@ -4269,6 +4400,7 @@ export type Project = Entity & Node & {
   stage: Stage;
   /** List of technologies used in project */
   technologies: Array<Scalars['String']>;
+  techs: Array<Tecnologies>;
   /** Project type: mobile | desktop | web */
   type?: Maybe<Scalars['String']>;
   /** The time the document was updated */
@@ -4379,6 +4511,7 @@ export type ProjectCreateInput = {
   name: Scalars['String'];
   slug: Scalars['String'];
   technologies?: InputMaybe<Array<Scalars['String']>>;
+  techs?: InputMaybe<Array<Tecnologies>>;
   type?: InputMaybe<Scalars['String']>;
   updatedAt?: InputMaybe<Scalars['DateTime']>;
   websiteUrl?: InputMaybe<Scalars['String']>;
@@ -4570,6 +4703,16 @@ export type ProjectManyWhereInput = {
   technologies_contains_some?: InputMaybe<Array<Scalars['String']>>;
   /** Matches if the field array does not contains *all* items provided to the filter or order does not match */
   technologies_not?: InputMaybe<Array<Scalars['String']>>;
+  /** Matches if the field array contains *all* items provided to the filter and order does match */
+  techs?: InputMaybe<Array<Tecnologies>>;
+  /** Matches if the field array contains *all* items provided to the filter */
+  techs_contains_all?: InputMaybe<Array<Tecnologies>>;
+  /** Matches if the field array does not contain any of the items provided to the filter */
+  techs_contains_none?: InputMaybe<Array<Tecnologies>>;
+  /** Matches if the field array contains at least one item provided to the filter */
+  techs_contains_some?: InputMaybe<Array<Tecnologies>>;
+  /** Matches if the field array does not contains *all* items provided to the filter or order does not match */
+  techs_not?: InputMaybe<Array<Tecnologies>>;
   type?: InputMaybe<Scalars['String']>;
   /** All values containing the given string. */
   type_contains?: InputMaybe<Scalars['String']>;
@@ -4647,6 +4790,8 @@ export enum ProjectOrderByInput {
   SlugDesc = 'slug_DESC',
   TechnologiesAsc = 'technologies_ASC',
   TechnologiesDesc = 'technologies_DESC',
+  TechsAsc = 'techs_ASC',
+  TechsDesc = 'techs_DESC',
   TypeAsc = 'type_ASC',
   TypeDesc = 'type_DESC',
   UpdatedAtAsc = 'updatedAt_ASC',
@@ -4665,6 +4810,7 @@ export type ProjectUpdateInput = {
   name?: InputMaybe<Scalars['String']>;
   slug?: InputMaybe<Scalars['String']>;
   technologies?: InputMaybe<Array<Scalars['String']>>;
+  techs?: InputMaybe<Array<Tecnologies>>;
   type?: InputMaybe<Scalars['String']>;
   websiteUrl?: InputMaybe<Scalars['String']>;
 };
@@ -4692,6 +4838,7 @@ export type ProjectUpdateManyInput = {
   hasDemo?: InputMaybe<Scalars['Boolean']>;
   isHighlight?: InputMaybe<Scalars['Boolean']>;
   technologies?: InputMaybe<Array<Scalars['String']>>;
+  techs?: InputMaybe<Array<Tecnologies>>;
   type?: InputMaybe<Scalars['String']>;
   websiteUrl?: InputMaybe<Scalars['String']>;
 };
@@ -4908,6 +5055,16 @@ export type ProjectWhereInput = {
   technologies_contains_some?: InputMaybe<Array<Scalars['String']>>;
   /** Matches if the field array does not contains *all* items provided to the filter or order does not match */
   technologies_not?: InputMaybe<Array<Scalars['String']>>;
+  /** Matches if the field array contains *all* items provided to the filter and order does match */
+  techs?: InputMaybe<Array<Tecnologies>>;
+  /** Matches if the field array contains *all* items provided to the filter */
+  techs_contains_all?: InputMaybe<Array<Tecnologies>>;
+  /** Matches if the field array does not contain any of the items provided to the filter */
+  techs_contains_none?: InputMaybe<Array<Tecnologies>>;
+  /** Matches if the field array contains at least one item provided to the filter */
+  techs_contains_some?: InputMaybe<Array<Tecnologies>>;
+  /** Matches if the field array does not contains *all* items provided to the filter or order does not match */
+  techs_not?: InputMaybe<Array<Tecnologies>>;
   type?: InputMaybe<Scalars['String']>;
   /** All values containing the given string. */
   type_contains?: InputMaybe<Scalars['String']>;
@@ -6383,12 +6540,14 @@ export enum Tecnologies {
   Mongodb = 'mongodb',
   Nextjs = 'nextjs',
   Nodejs = 'nodejs',
+  Php = 'php',
   Prismic = 'prismic',
+  Python = 'python',
   Reactjs = 'reactjs',
   Reactnative = 'reactnative',
   Redis = 'redis',
   Stripe = 'stripe',
-  Styledcomponent = 'styledcomponent',
+  StyledComponent = 'styledComponent',
   Typeorm = 'typeorm',
   Typescript = 'typescript'
 }
@@ -6895,7 +7054,7 @@ export enum _SystemDateTimeFieldVariation {
 export type AboutQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type AboutQuery = { __typename?: 'Query', abouts: Array<{ __typename?: 'About', id: string, profile: string, cvUrl: string, coursesSection: Array<{ __typename?: 'Course', id: string, name: string, educationalCompany: string, conclusion: string }>, experiencesSection: Array<{ __typename?: 'Experience', id: string, office: string, hasCompany: boolean, company?: string | null, description?: string | null, duration: string }>, educationSection: Array<{ __typename?: 'Education', id: string, name: string, level: string, educationalCompany: string }> }> };
+export type AboutQuery = { __typename?: 'Query', abouts: Array<{ __typename?: 'About', id: string, profile: string, cvUrl: string, techs: Array<Tecnologies>, coursesSection: Array<{ __typename?: 'Course', id: string, name: string, educationalCompany: string, conclusion: string }>, experiencesSection: Array<{ __typename?: 'Experience', id: string, office: string, hasCompany: boolean, company?: string | null, description?: string | null, duration: string }>, educationSection: Array<{ __typename?: 'Education', id: string, name: string, level: string, educationalCompany: string }> }> };
 
 export type DemoQueryVariables = Exact<{
   slug: Scalars['String'];
@@ -6914,12 +7073,12 @@ export type ProjectQueryVariables = Exact<{
 }>;
 
 
-export type ProjectQuery = { __typename?: 'Query', project?: { __typename?: 'Project', slug: string, name: string, description: string, technologies: Array<string>, githubUrl?: string | null, websiteUrl?: string | null, hasDemo?: boolean | null, cover: { __typename?: 'Asset', url: string, id: string, thumbnailToSEO: string }, gallery: Array<{ __typename?: 'Asset', url: string, id: string }> } | null };
+export type ProjectQuery = { __typename?: 'Query', project?: { __typename?: 'Project', slug: string, name: string, description: string, techs: Array<Tecnologies>, githubUrl?: string | null, websiteUrl?: string | null, hasDemo?: boolean | null, cover: { __typename?: 'Asset', url: string, id: string, thumbnailToSEO: string }, gallery: Array<{ __typename?: 'Asset', url: string, id: string }> } | null };
 
 export type ProjectsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type ProjectsQuery = { __typename?: 'Query', projects: Array<{ __typename?: 'Project', name: string, slug: string, type?: string | null, technologies: Array<string>, isHighlight?: boolean | null, cover: { __typename?: 'Asset', url: string } }> };
+export type ProjectsQuery = { __typename?: 'Query', projects: Array<{ __typename?: 'Project', name: string, slug: string, type?: string | null, techs: Array<Tecnologies>, isHighlight?: boolean | null, cover: { __typename?: 'Asset', url: string } }> };
 
 export type SlugsOfProjectsQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -6933,6 +7092,7 @@ export const AboutDocument = gql`
     id
     profile
     cvUrl
+    techs
     coursesSection {
       ... on Course {
         id
@@ -7002,7 +7162,7 @@ export const ProjectDocument = gql`
       url
       id
     }
-    technologies
+    techs
     githubUrl
     websiteUrl
     hasDemo
@@ -7015,7 +7175,7 @@ export const ProjectsDocument = gql`
     name
     slug
     type
-    technologies
+    techs
     isHighlight
     cover {
       url

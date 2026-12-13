@@ -8,28 +8,25 @@ import Link from "next/link";
 
 import { graphSDK } from "@services/graphql-request";
 import { ProjectQuery } from "@generated/sdk";
-import { SEO, ShowTechnologiesThumnails } from "@components/shared";
+import { SEO, TechLabelList } from "@components/shared";
 import { ProjectCarousel } from "@components/pages/project";
 import style from "@styles/pages/Project.module.scss";
 
 export default function Project({ project }: ProjectQuery) {
-	const projectGallery = useMemo(
-		() => {
-			if (!project?.cover || !project?.gallery) return [];
+	const projectGallery = useMemo(() => {
+		if (!project?.cover || !project?.gallery) return [];
 
-			return [
-				{
-					src: project.cover.url,
-					id: project.cover.id,
-				},
-				...project.gallery.map((image) => ({
-					src: image.url,
-					id: image.id,
-				})),
-			]
-		},
-		[project]
-	);
+		return [
+			{
+				src: project.cover.url,
+				id: project.cover.id,
+			},
+			...project.gallery.map((image) => ({
+				src: image.url,
+				id: image.id,
+			})),
+		];
+	}, [project]);
 
 	if (!project) {
 		return null;
@@ -55,10 +52,7 @@ export default function Project({ project }: ProjectQuery) {
 					<div className={style.additionalSectionGridContainer}>
 						<section className={style.tecnologiesUsed}>
 							<h3>PRINCIPAIS TECNOLOGIAS UTILIZADAS</h3>
-							<ShowTechnologiesThumnails
-								size="md"
-								technologies={project.technologies}
-							/>
+							<TechLabelList technologies={project.techs} />
 						</section>
 						{(!!project.githubUrl ||
 							!!project.websiteUrl ||
@@ -121,7 +115,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 				slug: project.slug,
 			},
 		})),
-		fallback: 'blocking',
+		fallback: "blocking",
 	};
 };
 

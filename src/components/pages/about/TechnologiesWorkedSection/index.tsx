@@ -1,28 +1,28 @@
-import Image from "next/image";
 import { memo } from "react";
-import { getThumbnailFilename, TECHOLOGIES_IMAGES_NAME } from "@utils/getThumbnailFilename";
+
+import { TechLabelList } from "@components/shared";
+
 import styles from "./styles.module.scss";
 
-function TechnologiesWorkedWithoutMemo() {
+interface TechnologiesWorkedSectionProps {
+	technologies: string[];
+}
+
+function TechnologiesWorkedSectionWithoutMemo({
+	technologies,
+}: TechnologiesWorkedSectionProps) {
+	if (!technologies.length) {
+		return null;
+	}
+
 	return (
 		<section className={styles.tecnologiasTrabalhadas}>
 			<h3>Tecnologias trabalhadas</h3>
-			<div>
-				{Object.keys(TECHOLOGIES_IMAGES_NAME).map((technology) => (
-					<Image
-						src={`/images/thumbnails/${getThumbnailFilename(
-							technology
-						)}`}
-						width={49}
-						height={49}
-						title={technology.toLocaleUpperCase()}
-						alt={`${technology.toLocaleUpperCase()} logo`}
-						key={technology}
-					/>
-				))}
-			</div>
+			<TechLabelList technologies={technologies} />
 		</section>
 	);
 }
 
-export const TechnologiesWorkedSection = memo(TechnologiesWorkedWithoutMemo)
+export const TechnologiesWorkedSection = memo(
+	TechnologiesWorkedSectionWithoutMemo
+);

@@ -1,16 +1,14 @@
 query Project($slug: String!) {
-	project(
-		where: { slug: $slug }
-	) {
+	project(where: { slug: $slug }) {
 		slug
 		name
 		description
 		cover {
 			thumbnailToSEO: url(
-        transformation: {
-          image: { resize: { width: 800, height: 600, fit: clip } }
-        }
-      )
+				transformation: {
+					image: { resize: { width: 800, height: 600, fit: clip } }
+				}
+			)
 			url
 			id
 		}
@@ -18,7 +16,7 @@ query Project($slug: String!) {
 			url
 			id
 		}
-		technologies
+		techs
 		githubUrl
 		websiteUrl
 		hasDemo

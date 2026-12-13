@@ -1,17 +1,4 @@
 .tecnologiasTrabalhadas {
-  grid-area: tecnologias_trabalhadas;
-
-  div {
-		display: grid;
-		grid-template-columns: repeat(10, 1fr);
-		gap: 0.5rem;
-
-		span {
-			transition: all 0.2s;
-
-			&:hover {
-				transform: translateY(-2px);
-			}
-		}
-  }
+	grid-area: tecnologias_trabalhadas;
+	min-width: 0;
 }

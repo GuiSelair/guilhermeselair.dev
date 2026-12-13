@@ -31,7 +31,8 @@ export default function Projects({ projects }: ProjectsQuery) {
 	}, [projects]);
 
 	const hasProject = projectsChunk.length > 0;
-	const highlightProject = projects.find((project) => project.isHighlight) || projects[1];
+	const highlightProject =
+		projects.find((project) => project.isHighlight) || projects[1];
 
 	return (
 		<>
@@ -73,7 +74,7 @@ export default function Projects({ projects }: ProjectsQuery) {
 								projectImage={project.cover.url}
 								projectName={project.name}
 								projectType={project.type}
-								projectTechologies={project.technologies}
+								technologies={project.techs}
 							/>
 						))}
 				</div>
@@ -86,7 +87,7 @@ export default function Projects({ projects }: ProjectsQuery) {
 								projectImage={project.cover.url}
 								projectName={project.name}
 								projectType={project.type}
-								projectTechologies={project.technologies}
+								technologies={project.techs}
 							/>
 						))}
 				</div>
@@ -99,7 +100,7 @@ export default function Projects({ projects }: ProjectsQuery) {
 								projectImage={project.cover.url}
 								projectName={project.name}
 								projectType={project.type}
-								projectTechologies={project.technologies}
+								technologies={project.techs}
 							/>
 						))}
 				</div>
