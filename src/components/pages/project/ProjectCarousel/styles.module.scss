@@ -1,8 +1,8 @@
 .carouselContainer {
-	>div {
+	> div {
 		overflow: unset !important;
 
-		>ul {
+		> ul {
 			// control-dots
 			display: flex;
 			align-items: center;
@@ -18,7 +18,6 @@
 				display: inline-block;
 				border-radius: 50%;
 				border: none;
-				;
 				cursor: pointer;
 
 				&[data-selected="true"] {
@@ -106,7 +105,7 @@
 		top: 45%;
 	}
 
-	>svg {
+	> svg {
 		width: 1.2rem;
 		height: 1.2rem;
 		color: var(--text-light);
@@ -117,6 +116,58 @@
 			width: 1.6rem;
 			height: 1.6rem;
 		}
+	}
+}
+
+.lightbox {
+	position: fixed;
+	inset: 0;
+	z-index: 50000;
+	background: rgba(0, 0, 0, 0.92);
+}
+
+.lightboxStage {
+	width: 100%;
+	height: 100%;
+}
+
+.lightboxViewport {
+	width: 100% !important;
+	height: 100% !important;
+	touch-action: none;
+	cursor: zoom-in;
+}
+
+.lightboxImage {
+	display: block;
+	max-width: 90vw;
+	max-height: 85vh;
+	width: auto;
+	height: auto;
+	object-fit: contain;
+	user-select: none;
+}
+
+.lightboxClose {
+	position: absolute;
+	top: 16px;
+	right: 16px;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border: none;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.9);
+	color: var(--text-light);
+	font-size: 1.75rem;
+	line-height: 1;
+
+	&:focus-visible {
+		outline: 2px solid var(--text-light);
+		outline-offset: 2px;
 	}
 }
 
@@ -136,10 +187,10 @@
 	// MOBILE
 	@media (max-width: 768px) {
 		left: 5%;
-		top: 45%
+		top: 45%;
 	}
 
-	>svg {
+	> svg {
 		color: var(--text-light);
 		width: 1.2rem;
 		height: 1.2rem;
