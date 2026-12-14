@@ -1,40 +1,109 @@
-import "react-awesome-lightbox/build/style.css";
+import { KeyboardEvent, MouseEvent } from "react";
 import { Carousel } from "react-responsive-carousel";
 import { isDesktop } from "react-device-detect";
 import { HiArrowNarrowLeft, HiArrowNarrowRight } from "react-icons/hi";
-import Lightbox from "react-awesome-lightbox";
 import Image from "next/image";
-import { useState } from "react";
 
 import style from "./styles.module.scss";
+import { ProjectImageLightbox } from "./ProjectImageLightbox";
+import { ProjectCarouselImage, useProjectCarousel } from "./useProjectCarousel";
 
 type IProjectCarousel = {
-	gallery: {
-		src: string;
-		alt?: string;
-		id: string;
-	}[];
+	gallery: ProjectCarouselImage[];
 };
 
-export function ProjectCarousel({ gallery }: IProjectCarousel) {
-	const [lightboxProps, setLightboxProps] = useState({
-		isOpen: false,
-		currentImage: "",
-	});
-	const hasProjectGalleryImages = gallery.length > 1;
+type ProjectCarouselSlideProps = {
+	image: ProjectCarouselImage;
+	className: string;
+	onOpen: (image: ProjectCarouselImage) => void;
+};
 
-	function handleOpenLightbox(imageSrc: string): void {
-		setLightboxProps({
-			isOpen: true,
-			currentImage: imageSrc,
-		});
+function ProjectCarouselSlide({
+	image,
+	className,
+	onOpen,
+}: ProjectCarouselSlideProps) {
+	function handleClick() {
+		onOpen(image);
 	}
 
-	function handleCloseLightBox(): void {
-		setLightboxProps({
-			isOpen: false,
-			currentImage: "",
-		});
+	function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+		if (event.key !== "Enter" && event.key !== " ") return;
+		event.preventDefault();
+		handleClick();
+	}
+
+	return (
+		<div
+			className={className}
+			role="button"
+			tabIndex={0}
+			onClick={handleClick}
+			onKeyDown={handleKeyDown}
+		>
+			<Image
+				src={image.src}
+				alt={image.alt || "Imagem do projeto"}
+				layout="responsive"
+				priority
+				width={100}
+				height={100}
+			/>
+		</div>
+	);
+}
+
+export function ProjectCarousel({ gallery }: IProjectCarousel) {
+	const {
+		currentImage,
+		hasProjectGalleryImages,
+		isLightboxOpen,
+		handleOpenLightbox,
+		handleCloseLightbox,
+	} = useProjectCarousel(gallery);
+
+	function renderNextArrow(clickHandler: () => void) {
+		return (
+			<button
+				className={style.nextImageArrowContainer}
+				type="button"
+				onClick={clickHandler}
+				aria-label="Próxima imagem"
+			>
+				<HiArrowNarrowRight />
+			</button>
+		);
+	}
+
+	function renderPreviousArrow(clickHandler: () => void) {
+		return (
+			<button
+				className={style.previousImageArrowContainer}
+				type="button"
+				onClick={clickHandler}
+				aria-label="Imagem anterior"
+			>
+				<HiArrowNarrowLeft />
+			</button>
+		);
+	}
+
+	function renderIndicator(
+		clickHandler: (event: MouseEvent<Element> | KeyboardEvent<Element>) => void,
+		isSelected: boolean,
+		index: number
+	) {
+		return (
+			<li>
+				<button
+					className={style.dot}
+					onClick={clickHandler}
+					data-selected={String(isSelected)}
+					type="button"
+					aria-label={`Indicador ${index}`}
+				/>
+			</li>
+		);
 	}
 
 	if (!hasProjectGalleryImages) {
@@ -49,26 +118,20 @@ export function ProjectCarousel({ gallery }: IProjectCarousel) {
 					className={style.carouselContainer}
 				>
 					{gallery.map((image) => (
-						<div
-							className={style.carouselShowOnlyCoverContainer}
+						<ProjectCarouselSlide
 							key={image.id}
-							onClick={() => handleOpenLightbox(image.src)}
-						>
-							<Image
-								src={image.src}
-								alt={image.alt}
-								layout="responsive"
-								priority
-								width={100}
-								height={100}
-							/>
-						</div>
+							image={image}
+							className={style.carouselShowOnlyCoverContainer}
+							onOpen={handleOpenLightbox}
+						/>
 					))}
 				</Carousel>
-				<Lightbox
-					image={lightboxProps.currentImage}
-					onClose={handleCloseLightBox}
-				/>
+				{isLightboxOpen && currentImage && (
+					<ProjectImageLightbox
+						image={currentImage}
+						onClose={handleCloseLightbox}
+					/>
+				)}
 			</>
 		);
 	}
@@ -86,60 +149,25 @@ export function ProjectCarousel({ gallery }: IProjectCarousel) {
 				showIndicators
 				useKeyboardArrows
 				className={style.carouselContainer}
-				renderArrowNext={(clickHandler) => (
-					<button
-						className={style.nextImageArrowContainer}
-						type="button"
-						onClick={clickHandler}
-						aria-label="Próxima imagem"
-					>
-						<HiArrowNarrowRight />
-					</button>
-				)}
-				renderArrowPrev={(clickHandler) => (
-					<button
-						className={style.previousImageArrowContainer}
-						type="button"
-						onClick={clickHandler}
-						aria-label="Imagem anterior"
-					>
-						<HiArrowNarrowLeft />
-					</button>
-				)}
-				renderIndicator={(clickHandler, isSelected, index) => (
-					<li>
-						<button
-							className={style.dot}
-							onClick={clickHandler}
-							data-selected={String(isSelected)}
-							type="button"
-							aria-label={`Indicador ${index}`}
-						/>
-					</li>
-				)}
+				renderArrowNext={renderNextArrow}
+				renderArrowPrev={renderPreviousArrow}
+				renderIndicator={renderIndicator}
 			>
 				{gallery.map((image) => (
-					<div
-						className={style.carouselImagesContainer}
+					<ProjectCarouselSlide
 						key={image.id}
-						onClick={() => handleOpenLightbox(image.src)}
-					>
-						<Image
-							src={image.src}
-							alt={image.alt}
-							layout="responsive"
-							priority
-							width={100}
-							height={100}
-							blurDataURL={image.src}
-						/>
-					</div>
+						image={image}
+						className={style.carouselImagesContainer}
+						onOpen={handleOpenLightbox}
+					/>
 				))}
 			</Carousel>
-			<Lightbox
-				image={lightboxProps.currentImage}
-				onClose={handleCloseLightBox}
-			/>
+			{isLightboxOpen && currentImage && (
+				<ProjectImageLightbox
+					image={currentImage}
+					onClose={handleCloseLightbox}
+				/>
+			)}
 		</>
 	);
 }
