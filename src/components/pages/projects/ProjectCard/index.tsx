@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { ShowTechnologiesThumnails, Badge } from "@components/shared";
+import { TechLabelList, Badge } from "@components/shared";
 import styles from "./styles.module.scss";
 
 interface IProjectCard {
@@ -9,7 +9,7 @@ interface IProjectCard {
 	projectImage: string;
 	projectName: string;
 	projectType: string;
-	projectTechologies: string[];
+	technologies: string[];
 }
 
 export function ProjectCard({
@@ -17,7 +17,7 @@ export function ProjectCard({
 	projectImage,
 	projectName,
 	projectType,
-	projectTechologies,
+	technologies,
 }: IProjectCard) {
 	return (
 		<Link href={`/project/${projectId}`}>
@@ -40,10 +40,7 @@ export function ProjectCard({
 					<Badge text={projectType} size="md" />
 				</div>
 				<div className={styles.techologiesContainer}>
-					<ShowTechnologiesThumnails
-						size="sm"
-						technologies={projectTechologies}
-					/>
+					<TechLabelList size="sm" technologies={technologies} />
 				</div>
 			</a>
 		</Link>

@@ -68,6 +68,7 @@
 		.tecnologiesUsed {
 			display: flex;
 			flex-direction: column;
+			min-width: 0;
 
 			> h3 {
 				margin-bottom: 1.5rem;

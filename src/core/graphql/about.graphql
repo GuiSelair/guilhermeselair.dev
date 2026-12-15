@@ -1,33 +1,34 @@
 query About {
-  abouts {
-    id
-    profile
-    cvUrl
-    coursesSection {
-      ... on Course {
+	abouts {
+		id
+		profile
+		cvUrl
+		techs
+		coursesSection {
+			... on Course {
 				id
-        name
-        educationalCompany
-        conclusion
-      }
-    }
-    experiencesSection {
-      ... on Experience {
+				name
+				educationalCompany
+				conclusion
+			}
+		}
+		experiencesSection {
+			... on Experience {
 				id
-        office
-        hasCompany
-        company
-        description
-        duration
-      }
-    }
-    educationSection {
-      ... on Education {
-        id
-        name
-        level
-        educationalCompany
-      }
-    }
-  }
+				office
+				hasCompany
+				company
+				description
+				duration
+			}
+		}
+		educationSection {
+			... on Education {
+				id
+				name
+				level
+				educationalCompany
+			}
+		}
+	}
 }
