@@ -14,8 +14,3 @@ Esse projeto foi desenvolvido com as seguintes tecnologias:
  - GraphQL
  - GraphCMS
 
-## **Status do projeto**
- | **CONCLUIDO**
-
-## **Autor**
-Guilherme Selair – [@GuiSelair](https://github.com/GuiSelair)
