@@ -1,13 +1,34 @@
 .carouselContainer {
 	> div {
 		overflow: unset !important;
+	}
+}
 
-		> ul {
-			// control-dots
+.carouselWithControls {
+	--controls-size: 36px;
+	--controls-spacing: 12px;
+
+	> :global(.carousel.carousel-slider) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: var(--controls-spacing) 16px;
+		// The controls sit in the spacing already reserved below the images
+		margin-bottom: calc(-1 * (var(--controls-size) + var(--controls-spacing)));
+
+		> :global(.slider-wrapper) {
+			order: -1;
+		}
+
+		> :global(.control-dots) {
+			order: 1;
+			position: static;
 			display: flex;
 			align-items: center;
 			justify-content: center;
-			bottom: -40px !important;
+			width: auto;
+			margin: 0;
 			list-style: none;
 			gap: 4px;
 
@@ -86,30 +107,22 @@
 	}
 }
 
+.previousImageArrowContainer,
 .nextImageArrowContainer {
-	position: absolute;
-	top: 50%;
-	right: 30%;
-	z-index: 1;
-
-	background: rgba(141, 141, 141, 1);
-	margin: auto;
-	font-size: 0;
-	border-radius: 50%;
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: var(--controls-size);
+	height: var(--controls-size);
+	background: var(--background-orange);
 	border: none;
-	padding: 8px;
-
-	// MOBILE
-	@media (max-width: 768px) {
-		right: 5%;
-		top: 45%;
-	}
+	border-radius: 4px;
 
 	> svg {
 		width: 1.2rem;
 		height: 1.2rem;
-		color: var(--text-light);
-		transition: all 0.2s;
+		color: var(--text-dark);
 
 		// MOBILE
 		@media (max-width: 768px) {
@@ -117,6 +130,10 @@
 			height: 1.6rem;
 		}
 	}
+}
+
+.nextImageArrowContainer {
+	order: 2;
 }
 
 .lightbox {
@@ -168,38 +185,5 @@
 	&:focus-visible {
 		outline: 2px solid var(--text-light);
 		outline-offset: 2px;
-	}
-}
-
-.previousImageArrowContainer {
-	position: absolute;
-	top: 50%;
-	left: 30%;
-	z-index: 1;
-	padding: 8px;
-
-	background: rgba(141, 141, 141, 1);
-	margin: auto;
-	font-size: 0;
-	border-radius: 50%;
-	border: none;
-
-	// MOBILE
-	@media (max-width: 768px) {
-		left: 5%;
-		top: 45%;
-	}
-
-	> svg {
-		color: var(--text-light);
-		width: 1.2rem;
-		height: 1.2rem;
-		transition: all 0.2s;
-
-		// MOBILE
-		@media (max-width: 768px) {
-			width: 1.6rem;
-			height: 1.6rem;
-		}
 	}
 }

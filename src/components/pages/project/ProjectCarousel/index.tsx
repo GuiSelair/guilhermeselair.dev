@@ -148,7 +148,7 @@ export function ProjectCarousel({ gallery }: IProjectCarousel) {
 				showStatus={false}
 				showIndicators
 				useKeyboardArrows
-				className={style.carouselContainer}
+				className={`${style.carouselContainer} ${style.carouselWithControls}`}
 				renderArrowNext={renderNextArrow}
 				renderArrowPrev={renderPreviousArrow}
 				renderIndicator={renderIndicator}
