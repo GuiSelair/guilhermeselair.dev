@@ -29,6 +29,7 @@ export function ProjectCard({
 						width={375}
 						height={190}
 						layout="responsive"
+						sizes="(max-width: 768px) 100vw, 380px"
 						objectFit="cover"
 						placeholder="blur"
 						blurDataURL={projectImage}
