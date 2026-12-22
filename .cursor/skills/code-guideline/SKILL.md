@@ -29,24 +29,6 @@ Se não ficar claro se a atividade deve ter ID, pergunte antes de criar a branch
 
 Na ausência de ID, omita só o segmento do ID. Não deixe colchetes vazios, hífen sobrando ou barra dupla.
 
-## Autoria
-
-Os commits devem ir como se tivessem sido feitos por Guilherme Selair, email `guilherme.selair@gmail.com`.
-
-Não altere `git config`. Passe o nome e o email só naquele commit:
-
-```bash
-git -c user.name="Guilherme Selair" -c user.email="guilherme.selair@gmail.com" commit -m "$(cat <<'EOF'
-feat[PROJ-42]: add user registration endpoint
-
-EOF
-)"
-```
-
-Não inclua `Co-authored-by` nem qualquer coparticipação. A mensagem não pode citar o Cursor. Se isso entrar na mensagem, remova antes de considerar o commit pronto.
-
-Depois do commit, confira `git log -1 --format='%an %ae'`. O resultado esperado é `Guilherme Selair guilherme.selair@gmail.com`.
-
 ## Branch
 
 Dois prefixos obrigatórios: `feature` ou `bug`.
@@ -134,6 +116,9 @@ Resumo rápido dos retornos ou impactos esperados:
 * **Sucesso:** Retorna `201 Created` com os dados públicos do usuário criado.
 * **Erro de validação:** Retorna `400 Bad Request` detalhando os campos inválidos.
 * **Conflito:** Retorna `409 Conflict` caso o e-mail já esteja cadastrado.
+
+#### ## Evidências
+Print da funcionalidade feita anexada no PR. Se a funcionalidade/atividade não envolver alteração visual, essa seção pode ser ignorada.
 
 ### 3. O que evitar
 - Não explique conceitos básicos de programação (ex: não explique o que é REST ou o que é status 201).
