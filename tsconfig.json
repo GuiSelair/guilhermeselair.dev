@@ -1,54 +1,30 @@
 {
-  "compilerOptions": {
-    "baseUrl": ".",
-    "paths": {
-      "@styles/*": [
-        "src/styles/*"
-      ],
-      "@components/*": [
-        "src/components/*"
-      ],
-			"@services/*": [
-        "src/core/services/*"
-      ],
-			"@generated/*": [
-        "src/core/generated/*"
-      ],
-			"@utils/*": [
-        "src/utils/*"
-      ],
-			"@configs/*": [
-        "src/core/configs/*"
-      ],
-			"@hooks/*": [
-        "src/core/hooks/*"
-      ]
-    },
-    "target": "es5",
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
-    "allowJs": true,
-    "skipLibCheck": true,
-    "strict": false,
-    "forceConsistentCasingInFileNames": true,
-    "noEmit": true,
-    "esModuleInterop": true,
-    "module": "esnext",
-    "moduleResolution": "node",
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "jsx": "preserve",
-    "incremental": true
-  },
-  "include": [
-    "next-env.d.ts",
-    "**/*.ts",
-    "**/*.tsx",
-  ],
-  "exclude": [
-    "node_modules"
-  ]
+	"compilerOptions": {
+		"paths": {
+			"@styles/*": ["./src/styles/*"],
+			"@components/*": ["./src/components/*"],
+			"@services/*": ["./src/core/services/*"],
+			"@generated/*": ["./src/core/generated/*"],
+			"@utils/*": ["./src/utils/*"],
+			"@configs/*": ["./src/core/configs/*"],
+			"@hooks/*": ["./src/core/hooks/*"]
+		},
+		"target": "es2017",
+		"lib": ["dom", "dom.iterable", "esnext"],
+		"allowJs": true,
+		"skipLibCheck": true,
+		"strict": false,
+		"forceConsistentCasingInFileNames": true,
+		"noEmit": true,
+		"esModuleInterop": true,
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		"resolveJsonModule": true,
+		"isolatedModules": true,
+		"jsx": "react-jsx",
+		"incremental": true,
+		"types": ["node"]
+	},
+	"include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"],
+	"exclude": ["node_modules"]
 }

@@ -7,8 +7,5 @@ documents: 'src/core/graphql/**/*.graphql'
 generates:
   src/core/generated/sdk.ts:
     plugins:
-      - 'typescript'
       - 'typescript-operations'
       - 'typescript-graphql-request'
-
-

@@ -61,16 +61,8 @@
 		border-color: #ffb7876c;
 	}
 
-	span {
-		width: 100%;
-		height: 100% !important;
-		border-radius: 8px;
-		object-fit: cover !important;
-		min-height: unset !important;
-		max-height: unset !important;
-	}
-
 	img {
+		border-radius: 8px;
 		object-fit: cover !important;
 	}
 

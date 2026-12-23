@@ -14,17 +14,19 @@
 	}
 
 	.imageContainer {
+		position: relative;
 		width: 100%;
+		height: 190px;
 		margin-bottom: 0.5rem;
 		border: 2px solid transparent;
 		border-radius: 12px;
+		overflow: hidden;
 
 		transition: all 0.8s;
 
-		> span {
+		img {
 			border-radius: 12px;
-			width: 100%;
-			height: 190px !important;
+			object-fit: cover;
 		}
 	}
 

@@ -44,10 +44,9 @@ function ProjectCarouselSlide({
 			<Image
 				src={image.src}
 				alt={image.alt || "Imagem do projeto"}
-				layout="responsive"
+				fill
 				priority
-				width={100}
-				height={100}
+				sizes="(max-width: 768px) 100vw, 1100px"
 			/>
 		</div>
 	);

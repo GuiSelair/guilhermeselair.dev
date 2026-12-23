@@ -55,55 +55,53 @@
 	display: flex;
 	justify-content: center;
 	cursor: pointer;
+	position: relative;
+	width: min(100%, var(--max-width));
+	height: 600px;
+	border-radius: 16px;
+	overflow: hidden;
 
-	span {
-		width: min(100%, var(--max-width)) !important;
-		height: 600px !important;
-		border-radius: 16px;
+	// MOBILE
+	@media (max-width: 768px) {
+		height: 200px;
+	}
 
-		// MOBILE
-		@media (max-width: 768px) {
-			height: 200px !important;
-		}
-
-		img {
-			object-fit: cover !important;
-			object-position: 50% 50% !important;
-		}
+	img {
+		object-fit: cover !important;
+		object-position: 50% 50% !important;
 	}
 }
 
 .carouselImagesContainer {
+	position: relative;
 	padding: 0 8px;
+	cursor: pointer;
+	width: min(100%, 1100px);
+	height: 600px;
+	border-radius: 16px;
+	overflow: hidden;
 
-	span {
-		cursor: pointer;
-		width: min(100%, 1100px) !important;
-		height: 600px !important;
-		border-radius: 16px;
+	// MOBILE
+	@media (max-width: 768px) {
+		width: 100%;
+		height: 200px;
+	}
 
-		// MOBILE
-		@media (max-width: 768px) {
-			width: 100% !important;
-			height: 200px !important;
-		}
+	// TABLET
+	@media (min-width: 769px) and (max-width: 1024px) {
+		width: 100%;
+		height: 300px;
+	}
 
-		// TABLET
-		@media (min-width: 769px) and (max-width: 1024px) {
-			width: 100% !important;
-			height: 300px !important;
-		}
+	// LAPTOP to 1366x768
+	@media (min-width: 1024px) and (max-width: 1366px) {
+		width: min(100%, 800px);
+		height: 400px;
+	}
 
-		// LAPTOP to 1366x768
-		@media (min-width: 1024px) and (max-width: 1366px) {
-			width: min(100%, 800px) !important;
-			height: 400px !important;
-		}
-
-		img {
-			object-fit: cover !important;
-			object-position: 50% 50% !important;
-		}
+	img {
+		object-fit: cover !important;
+		object-position: 50% 50% !important;
 	}
 }
 
@@ -112,10 +110,6 @@
 	.carouselImagesContainer {
 		// An explicit width lets the size change be animated
 		width: 100%;
-
-		span {
-			width: 100% !important;
-		}
 	}
 
 	:global(.slide:not(.selected)) .carouselImagesContainer {
