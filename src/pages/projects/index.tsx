@@ -42,19 +42,19 @@ export default function Projects({ projects }: ProjectsQuery) {
 			/>
 			<main className={styles.container}>
 				<h1>Em busca do próximo nível!</h1>
-				<Link href={`/project/${highlightProject.slug}`}>
-					<a className={styles.highlightContainer}>
-						<Image
-							src={highlightProject.cover.url}
-							width={100}
-							height={100}
-							priority
-							layout="responsive"
-							className={styles.highlightImage}
-							alt="Imagem capa do projeto em destaque"
-						/>
-						<div className={styles.highlightBadge}>DESTAQUE</div>
-					</a>
+				<Link
+					href={`/project/${highlightProject.slug}`}
+					className={styles.highlightContainer}
+				>
+					<Image
+						src={highlightProject.cover.url}
+						fill
+						priority
+						sizes="(max-width: 768px) 100vw, 1100px"
+						className={styles.highlightImage}
+						alt="Imagem capa do projeto em destaque"
+					/>
+					<div className={styles.highlightBadge}>DESTAQUE</div>
 				</Link>
 
 				<div className={styles.arrowSVG}>

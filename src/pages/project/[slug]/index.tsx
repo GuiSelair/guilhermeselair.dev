@@ -45,9 +45,9 @@ export default function Project({ project }: ProjectQuery) {
 
 				<div className={style.content}>
 					<h2>DESCRIÇÃO</h2>
-					<ReactMarkdown className={style.markdownContent}>
-						{project.description}
-					</ReactMarkdown>
+					<div className={style.markdownContent}>
+						<ReactMarkdown>{project.description}</ReactMarkdown>
+					</div>
 
 					<div className={style.additionalSectionGridContainer}>
 						<section className={style.tecnologiesUsed}>
@@ -83,11 +83,12 @@ export default function Project({ project }: ProjectQuery) {
 										</a>
 									)}
 									{!!project.websiteUrl && project.hasDemo && (
-										<Link href={`/project/${project.slug}/demo`} passHref>
-											<a className={style.websiteLink}>
-												VEJA A DEMO
-												<HiOutlineExternalLink />
-											</a>
+										<Link
+											href={`/project/${project.slug}/demo`}
+											className={style.websiteLink}
+										>
+											VEJA A DEMO
+											<HiOutlineExternalLink />
 										</Link>
 									)}
 									{project.hasDemo && !project.websiteUrl && (

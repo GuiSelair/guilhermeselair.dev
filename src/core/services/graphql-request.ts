@@ -11,13 +11,7 @@ function wait(ms: number): Promise<void> {
 }
 
 function rateLimitDelay(error: ClientError, attempt: number): number {
-	const headers = error.response.headers as
-		| { get?: (name: string) => string | null }
-		| undefined;
-	const retryAfter =
-		headers && typeof headers.get === "function"
-			? Number(headers.get("retry-after"))
-			: NaN;
+	const retryAfter = Number(error.response.headers.get("retry-after"));
 
 	if (Number.isFinite(retryAfter) && retryAfter > 0) {
 		return retryAfter * 1000;

@@ -20,30 +20,25 @@ export function ProjectCard({
 	technologies,
 }: IProjectCard) {
 	return (
-		<Link href={`/project/${projectId}`}>
-			<a className={styles.container}>
-				<div className={styles.imageContainer}>
-					<Image
-						src={projectImage}
-						alt={projectName}
-						width={375}
-						height={190}
-						layout="responsive"
-						sizes="(max-width: 768px) 100vw, 380px"
-						objectFit="cover"
-						placeholder="blur"
-						blurDataURL={projectImage}
-						quality={100}
-					/>
-				</div>
-				<div className={styles.detailContainer}>
-					<span>{projectName}</span>
-					<Badge text={projectType} size="md" />
-				</div>
-				<div className={styles.techologiesContainer}>
-					<TechLabelList size="sm" technologies={technologies} />
-				</div>
-			</a>
+		<Link href={`/project/${projectId}`} className={styles.container}>
+			<div className={styles.imageContainer}>
+				<Image
+					src={projectImage}
+					alt={projectName}
+					fill
+					sizes="(max-width: 768px) 100vw, 380px"
+					placeholder="blur"
+					blurDataURL={projectImage}
+					quality={100}
+				/>
+			</div>
+			<div className={styles.detailContainer}>
+				<span>{projectName}</span>
+				<Badge text={projectType} size="md" />
+			</div>
+			<div className={styles.techologiesContainer}>
+				<TechLabelList size="sm" technologies={technologies} />
+			</div>
 		</Link>
 	);
 }

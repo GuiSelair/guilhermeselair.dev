@@ -1,5 +1,15 @@
 module.exports = {
-  images: {
-    domains: ["sa-east-1.graphassets.com", "github.com"],
-  },
-}
+	images: {
+		remotePatterns: [
+			{
+				protocol: "https",
+				hostname: "sa-east-1.graphassets.com",
+			},
+			{
+				protocol: "https",
+				hostname: "github.com",
+			},
+		],
+		qualities: [75, 100],
+	},
+};

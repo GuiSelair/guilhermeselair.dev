@@ -23,7 +23,8 @@ export default function Home() {
 						{summary} Fale comigo em{" "}
 						<a className={styles.summaryLink} href={`mailto:${email}`}>
 							{email}
-						</a>.
+						</a>
+						.
 					</p>
 				</div>
 
@@ -31,17 +32,15 @@ export default function Home() {
 					<ol className={styles.index}>
 						{navItems.map((item) => (
 							<li key={item.id}>
-								<Link href={item.href}>
-									<a className={styles.indexLink}>
-										<span className={styles.indexNumber} aria-hidden="true">
-											{item.index}
-										</span>
-										<span className={styles.indexTitle}>{item.title}</span>
-										<FiArrowRight
-											className={styles.indexArrow}
-											aria-hidden="true"
-										/>
-									</a>
+								<Link href={item.href} className={styles.indexLink}>
+									<span className={styles.indexNumber} aria-hidden="true">
+										{item.index}
+									</span>
+									<span className={styles.indexTitle}>{item.title}</span>
+									<FiArrowRight
+										className={styles.indexArrow}
+										aria-hidden="true"
+									/>
 								</Link>
 							</li>
 						))}

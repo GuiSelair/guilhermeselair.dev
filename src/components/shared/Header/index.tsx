@@ -1,7 +1,4 @@
-import {
-	AiFillGithub,
-	AiFillLinkedin,
-} from "react-icons/ai";
+import { AiFillGithub, AiFillLinkedin } from "react-icons/ai";
 import { HiArrowNarrowLeft, HiOutlineExternalLink } from "react-icons/hi";
 import { useRouter } from "next/router";
 import Link from "next/link";
@@ -29,48 +26,41 @@ export function Header() {
 						<HiArrowNarrowLeft />
 					</button>
 				) : (
-					<Link href="/">
-						<a>S</a>
-					</Link>
+					<Link href="/">S</Link>
 				)}
 			</div>
 			<nav className={style.centerNav}>
 				<ul>
 					<li>
-						<Link href="/">
-							<a className={router.pathname === "/" ? style.isSelected : ""}>
-								<span>HOME</span>
-							</a>
-						</Link>
-					</li>
-					<li>
-						<Link href="/about">
-							<a
-								className={router.pathname === "/about" ? style.isSelected : ""}
-							>
-								<span>SOBRE</span>
-							</a>
-						</Link>
-					</li>
-					<li>
-						<Link href="/projects">
-							<a
-								className={
-									router.pathname === "/projects" || isSubPage
-										? style.isSelected
-										: ""
-								}
-							>
-								<span>PROJETOS</span>
-							</a>
-						</Link>
-					</li>
-					<li>
-						<a
-							href="https://dev.to/guiselair"
-							target="_blank"
-							rel="noreferrer"
+						<Link
+							href="/"
+							className={router.pathname === "/" ? style.isSelected : ""}
 						>
+							<span>HOME</span>
+						</Link>
+					</li>
+					<li>
+						<Link
+							href="/about"
+							className={router.pathname === "/about" ? style.isSelected : ""}
+						>
+							<span>SOBRE</span>
+						</Link>
+					</li>
+					<li>
+						<Link
+							href="/projects"
+							className={
+								router.pathname === "/projects" || isSubPage
+									? style.isSelected
+									: ""
+							}
+						>
+							<span>PROJETOS</span>
+						</Link>
+					</li>
+					<li>
+						<a href="https://dev.to/guiselair" target="_blank" rel="noreferrer">
 							<span>
 								ARTIGOS
 								<HiOutlineExternalLink />
