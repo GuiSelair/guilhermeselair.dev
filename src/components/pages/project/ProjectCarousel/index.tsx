@@ -140,7 +140,7 @@ export function ProjectCarousel({ gallery }: IProjectCarousel) {
 		<>
 			<Carousel
 				centerMode={isDesktop}
-				centerSlidePercentage={70}
+				centerSlidePercentage={80}
 				autoPlay={false}
 				infiniteLoop={isDesktop}
 				showThumbs={false}
