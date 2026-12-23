@@ -4390,6 +4390,8 @@ export type Project = Entity & Node & {
   id: Scalars['ID'];
   isHighlight?: Maybe<Scalars['Boolean']>;
   name: Scalars['String'];
+  /** Ordem na tela de projetos: o menor aparece primeiro */
+  position?: Maybe<Scalars['Int']>;
   /** The time the document was published. Null on documents in draft stage. */
   publishedAt?: Maybe<Scalars['DateTime']>;
   /** User that last published this document */
@@ -4398,8 +4400,6 @@ export type Project = Entity & Node & {
   slug: Scalars['String'];
   /** System stage field */
   stage: Stage;
-  /** List of technologies used in project */
-  technologies: Array<Scalars['String']>;
   techs: Array<Tecnologies>;
   /** Project type: mobile | desktop | web */
   type?: Maybe<Scalars['String']>;
@@ -4509,8 +4509,8 @@ export type ProjectCreateInput = {
   hasDemo?: InputMaybe<Scalars['Boolean']>;
   isHighlight?: InputMaybe<Scalars['Boolean']>;
   name: Scalars['String'];
+  position?: InputMaybe<Scalars['Int']>;
   slug: Scalars['String'];
-  technologies?: InputMaybe<Array<Scalars['String']>>;
   techs?: InputMaybe<Array<Tecnologies>>;
   type?: InputMaybe<Scalars['String']>;
   updatedAt?: InputMaybe<Scalars['DateTime']>;
@@ -4655,6 +4655,21 @@ export type ProjectManyWhereInput = {
   name_not_starts_with?: InputMaybe<Scalars['String']>;
   /** All values starting with the given string. */
   name_starts_with?: InputMaybe<Scalars['String']>;
+  position?: InputMaybe<Scalars['Int']>;
+  /** All values greater than the given value. */
+  position_gt?: InputMaybe<Scalars['Int']>;
+  /** All values greater than or equal the given value. */
+  position_gte?: InputMaybe<Scalars['Int']>;
+  /** All values that are contained in given list. */
+  position_in?: InputMaybe<Array<InputMaybe<Scalars['Int']>>>;
+  /** All values less than the given value. */
+  position_lt?: InputMaybe<Scalars['Int']>;
+  /** All values less than or equal the given value. */
+  position_lte?: InputMaybe<Scalars['Int']>;
+  /** Any other value that exists and is not equal to the given value. */
+  position_not?: InputMaybe<Scalars['Int']>;
+  /** All values that are not contained in given list. */
+  position_not_in?: InputMaybe<Array<InputMaybe<Scalars['Int']>>>;
   publishedAt?: InputMaybe<Scalars['DateTime']>;
   /** All values greater than the given value. */
   publishedAt_gt?: InputMaybe<Scalars['DateTime']>;
@@ -4693,16 +4708,6 @@ export type ProjectManyWhereInput = {
   slug_not_starts_with?: InputMaybe<Scalars['String']>;
   /** All values starting with the given string. */
   slug_starts_with?: InputMaybe<Scalars['String']>;
-  /** Matches if the field array contains *all* items provided to the filter and order does match */
-  technologies?: InputMaybe<Array<Scalars['String']>>;
-  /** Matches if the field array contains *all* items provided to the filter */
-  technologies_contains_all?: InputMaybe<Array<Scalars['String']>>;
-  /** Matches if the field array does not contain any of the items provided to the filter */
-  technologies_contains_none?: InputMaybe<Array<Scalars['String']>>;
-  /** Matches if the field array contains at least one item provided to the filter */
-  technologies_contains_some?: InputMaybe<Array<Scalars['String']>>;
-  /** Matches if the field array does not contains *all* items provided to the filter or order does not match */
-  technologies_not?: InputMaybe<Array<Scalars['String']>>;
   /** Matches if the field array contains *all* items provided to the filter and order does match */
   techs?: InputMaybe<Array<Tecnologies>>;
   /** Matches if the field array contains *all* items provided to the filter */
@@ -4784,12 +4789,12 @@ export enum ProjectOrderByInput {
   IsHighlightDesc = 'isHighlight_DESC',
   NameAsc = 'name_ASC',
   NameDesc = 'name_DESC',
+  PositionAsc = 'position_ASC',
+  PositionDesc = 'position_DESC',
   PublishedAtAsc = 'publishedAt_ASC',
   PublishedAtDesc = 'publishedAt_DESC',
   SlugAsc = 'slug_ASC',
   SlugDesc = 'slug_DESC',
-  TechnologiesAsc = 'technologies_ASC',
-  TechnologiesDesc = 'technologies_DESC',
   TechsAsc = 'techs_ASC',
   TechsDesc = 'techs_DESC',
   TypeAsc = 'type_ASC',
@@ -4808,8 +4813,8 @@ export type ProjectUpdateInput = {
   hasDemo?: InputMaybe<Scalars['Boolean']>;
   isHighlight?: InputMaybe<Scalars['Boolean']>;
   name?: InputMaybe<Scalars['String']>;
+  position?: InputMaybe<Scalars['Int']>;
   slug?: InputMaybe<Scalars['String']>;
-  technologies?: InputMaybe<Array<Scalars['String']>>;
   techs?: InputMaybe<Array<Tecnologies>>;
   type?: InputMaybe<Scalars['String']>;
   websiteUrl?: InputMaybe<Scalars['String']>;
@@ -4837,7 +4842,7 @@ export type ProjectUpdateManyInput = {
   githubUrl?: InputMaybe<Scalars['String']>;
   hasDemo?: InputMaybe<Scalars['Boolean']>;
   isHighlight?: InputMaybe<Scalars['Boolean']>;
-  technologies?: InputMaybe<Array<Scalars['String']>>;
+  position?: InputMaybe<Scalars['Int']>;
   techs?: InputMaybe<Array<Tecnologies>>;
   type?: InputMaybe<Scalars['String']>;
   websiteUrl?: InputMaybe<Scalars['String']>;
@@ -5007,6 +5012,21 @@ export type ProjectWhereInput = {
   name_not_starts_with?: InputMaybe<Scalars['String']>;
   /** All values starting with the given string. */
   name_starts_with?: InputMaybe<Scalars['String']>;
+  position?: InputMaybe<Scalars['Int']>;
+  /** All values greater than the given value. */
+  position_gt?: InputMaybe<Scalars['Int']>;
+  /** All values greater than or equal the given value. */
+  position_gte?: InputMaybe<Scalars['Int']>;
+  /** All values that are contained in given list. */
+  position_in?: InputMaybe<Array<InputMaybe<Scalars['Int']>>>;
+  /** All values less than the given value. */
+  position_lt?: InputMaybe<Scalars['Int']>;
+  /** All values less than or equal the given value. */
+  position_lte?: InputMaybe<Scalars['Int']>;
+  /** Any other value that exists and is not equal to the given value. */
+  position_not?: InputMaybe<Scalars['Int']>;
+  /** All values that are not contained in given list. */
+  position_not_in?: InputMaybe<Array<InputMaybe<Scalars['Int']>>>;
   publishedAt?: InputMaybe<Scalars['DateTime']>;
   /** All values greater than the given value. */
   publishedAt_gt?: InputMaybe<Scalars['DateTime']>;
@@ -5045,16 +5065,6 @@ export type ProjectWhereInput = {
   slug_not_starts_with?: InputMaybe<Scalars['String']>;
   /** All values starting with the given string. */
   slug_starts_with?: InputMaybe<Scalars['String']>;
-  /** Matches if the field array contains *all* items provided to the filter and order does match */
-  technologies?: InputMaybe<Array<Scalars['String']>>;
-  /** Matches if the field array contains *all* items provided to the filter */
-  technologies_contains_all?: InputMaybe<Array<Scalars['String']>>;
-  /** Matches if the field array does not contain any of the items provided to the filter */
-  technologies_contains_none?: InputMaybe<Array<Scalars['String']>>;
-  /** Matches if the field array contains at least one item provided to the filter */
-  technologies_contains_some?: InputMaybe<Array<Scalars['String']>>;
-  /** Matches if the field array does not contains *all* items provided to the filter or order does not match */
-  technologies_not?: InputMaybe<Array<Scalars['String']>>;
   /** Matches if the field array contains *all* items provided to the filter and order does match */
   techs?: InputMaybe<Array<Tecnologies>>;
   /** Matches if the field array contains *all* items provided to the filter */
@@ -6532,6 +6542,7 @@ export enum SystemDateTimeFieldVariation {
 
 export enum Tecnologies {
   Axios = 'axios',
+  Chakraui = 'chakraui',
   Express = 'express',
   Firebase = 'firebase',
   Graphcms = 'graphcms',
@@ -7171,7 +7182,7 @@ export const ProjectDocument = gql`
     `;
 export const ProjectsDocument = gql`
     query Projects {
-  projects {
+  projects(orderBy: position_ASC) {
     name
     slug
     type
