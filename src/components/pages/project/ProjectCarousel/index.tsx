@@ -140,7 +140,7 @@ export function ProjectCarousel({ gallery }: IProjectCarousel) {
 		<>
 			<Carousel
 				centerMode={isDesktop}
-				centerSlidePercentage={50}
+				centerSlidePercentage={70}
 				autoPlay={false}
 				infiniteLoop={isDesktop}
 				showThumbs={false}
@@ -148,7 +148,9 @@ export function ProjectCarousel({ gallery }: IProjectCarousel) {
 				showStatus={false}
 				showIndicators
 				useKeyboardArrows
-				className={`${style.carouselContainer} ${style.carouselWithControls}`}
+				className={`${style.carouselContainer} ${style.carouselWithControls} ${
+					isDesktop ? style.carouselCentered : ""
+				}`}
 				renderArrowNext={renderNextArrow}
 				renderArrowPrev={renderPreviousArrow}
 				renderIndicator={renderIndicator}

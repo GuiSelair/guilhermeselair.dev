@@ -107,6 +107,35 @@
 	}
 }
 
+// The centered slide takes 70% of the screen and the others keep 50%
+.carouselCentered {
+	.carouselImagesContainer {
+		// An explicit width lets the size change be animated
+		width: 100%;
+
+		span {
+			width: 100% !important;
+		}
+	}
+
+	:global(.slide:not(.selected)) .carouselImagesContainer {
+		width: calc(500% / 7);
+	}
+
+	// Keeps the previous image next to the center one. The last child is a
+	// loop clone, which the library also marks as selected
+	:global(.slide):has(+ :global(.slide.selected):not(:last-child))
+		.carouselImagesContainer {
+		margin-left: calc(200% / 7);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.carouselImagesContainer {
+			transition: width 350ms, margin-left 350ms;
+		}
+	}
+}
+
 .previousImageArrowContainer,
 .nextImageArrowContainer {
 	display: flex;
